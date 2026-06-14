@@ -1,0 +1,3303 @@
+{
+  "info": {
+    "_postman_id": "b9dcf50d-b0ba-4f85-b486-2dd192a5ec17",
+    "name": "Neama.APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48902701",
+    "_collection_link": "https://go.postman.co/collection/48902701-b9dcf50d-b0ba-4f85-b486-2dd192a5ec17?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "SignUp",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"saadmagdy\",\r\n  \"email\": \"kareemmagdy173@gmail.com\",\r\n  \"password\": \"Pa$$w0rd\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Account/SignUp",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Account",
+                "SignUp"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SignIn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const user = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Has properties\", function () {\r",
+                  "    pm.expect(user).to.have.property('name');\r",
+                  "    pm.expect(user).to.have.property('email');\r",
+                  "    pm.expect(user).to.have.property('token');\r",
+                  "});\r",
+                  "\r",
+                  "if (pm.test(\"Has properties\")) {\r",
+                  "    pm.collectionVariables.set('Token', user.token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"kareemmagdy173@gmail.com\",\r\n  \"password\": \"Pa$$w0rd\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Account/SignIn",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Account",
+                "SignIn"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ConfirmEmail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const user = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Has properties\", function () {\r",
+                  "    pm.expect(user).to.have.property('name');\r",
+                  "    pm.expect(user).to.have.property('email');\r",
+                  "    pm.expect(user).to.have.property('token');\r",
+                  "});\r",
+                  "\r",
+                  "if (pm.test(\"Has properties\")) {\r",
+                  "    pm.collectionVariables.set('Token', user.token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"kareemmagdy173@gmail.com\",\r\n  \"otp\": \"4229\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Account/ConfirmEmail",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Account",
+                "ConfirmEmail"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ResentEmail",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"kareemmagdy173@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Account/ResendEmail",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Account",
+                "ResendEmail"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ForgetPassword",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"kareemmagdy173@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Account/ForgetPassword",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Account",
+                "ForgetPassword"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ResetPasword",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const user = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Has properties\", function () {\r",
+                  "    pm.expect(user).to.have.property('name');\r",
+                  "    pm.expect(user).to.have.property('email');\r",
+                  "    pm.expect(user).to.have.property('token');\r",
+                  "});\r",
+                  "\r",
+                  "if (pm.test(\"Has properties\")) {\r",
+                  "    pm.collectionVariables.set('Token', user.token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"kareemmagdy173@gmail.com\",\r\n  \"otp\": \"7787\",\r\n  \"newPassword\": \"Pa$$w0rd\",\r\n  \"confirmNewPassword\": \"Pa$$w0rd\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Account/ResetPasword",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Account",
+                "ResetPasword"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "UserInfo",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Profile/info",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Profile",
+                "info"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ImpactStats",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Profile/impactstats",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Profile",
+                "impactstats"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Address",
+      "item": [
+        {
+          "name": "SaveAddress",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"lable\": \"المنزل\",\r\n        \"latitude\": 30.0444,\r\n        \"longitude\": 31.2357,\r\n        \"details\": \"فيلا 9 سعد عشرى\"\r\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Addresses",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Addresses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllAddresses",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Addresses",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Addresses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAddressById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Addresses/3",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Addresses",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteAddress",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Addresses/1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Addresses",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "UserMarket",
+      "item": [
+        {
+          "name": "MyProducts",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/UserMarket/MyProducts",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "UserMarket",
+                "MyProducts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get user Product By Id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/UserMarket/MyProducts/1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "UserMarket",
+                "MyProducts",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MyProducts By Search",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/UserMarket/MyProducts?search=كوتش",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "UserMarket",
+                "MyProducts"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "كوتش",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetUserMarket",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/UserMarket",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "UserMarket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetUserMarket by search and pagination",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/UserMarket?Search=كوتش&PageSize=5&PageIndex=1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "UserMarket"
+              ],
+              "query": [
+                {
+                  "key": "Search",
+                  "value": "كوتش"
+                },
+                {
+                  "key": "PageSize",
+                  "value": "5"
+                },
+                {
+                  "key": "PageIndex",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add user Product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Photos",
+                  "type": "file",
+                  "uuid": "0e47b682-5112-4274-92de-8baae08414ce",
+                  "src": "postman-cloud:///1f1545e0-f656-4bc0-837b-ad7a854c1a14"
+                },
+                {
+                  "key": "Photos",
+                  "type": "file",
+                  "uuid": "72c83423-5f10-4bd5-a352-ee8bf4df4c1c",
+                  "src": "postman-cloud:///1f1545e0-dafa-4570-8257-a548a1ca5c99"
+                },
+                {
+                  "key": "Photos",
+                  "type": "file",
+                  "uuid": "476c622a-37bd-437e-b368-d0bca014081e",
+                  "src": "postman-cloud:///1f1545e0-b647-4cf0-9086-c9dab8d409eb"
+                },
+                {
+                  "key": "Name",
+                  "value": "كوتش اديداس",
+                  "type": "text",
+                  "uuid": "847b6cb2-0fe7-42e1-9190-f11a617cd73c"
+                },
+                {
+                  "key": "Discription",
+                  "value": "كوتش اديداس رياضي اصلى جراند كورت الفا 00s للرجال مقاس 44.5 جديد",
+                  "type": "text",
+                  "uuid": "7b29a760-4e7f-4f9d-b8ce-25d4d381234d"
+                },
+                {
+                  "key": "Country",
+                  "value": "العبور",
+                  "type": "text",
+                  "uuid": "a00eb9ff-da73-4864-a3d9-3d6dda3bd44e"
+                },
+                {
+                  "key": "City",
+                  "value": "القليوبيه",
+                  "type": "text",
+                  "uuid": "3f086833-d3ea-47c1-b673-dc26bd05d41f"
+                },
+                {
+                  "key": "Phone",
+                  "value": "01011223582",
+                  "type": "text",
+                  "uuid": "3208fa84-afec-4212-872a-cfd7427f7f9a"
+                },
+                {
+                  "key": "WhatsApp",
+                  "value": "01011223582",
+                  "type": "text",
+                  "uuid": "0443f9cd-dfd1-4d1b-a6f0-c1d8f8ecac64"
+                },
+                {
+                  "key": "Price",
+                  "value": "3,500",
+                  "type": "text",
+                  "uuid": "8be1d55f-93c1-4312-8188-3f95d95fc1a2"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/UserMarket",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "UserMarket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update User Product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Photos",
+                  "type": "file",
+                  "uuid": "746385df-3c97-4be2-8c71-dd7678d9bf26",
+                  "src": "postman-cloud:///1f1545e0-f656-4bc0-837b-ad7a854c1a14"
+                },
+                {
+                  "key": "Photos",
+                  "type": "file",
+                  "uuid": "524c2922-f8f5-4dd9-bcbe-2c08677512b3",
+                  "src": "postman-cloud:///1f1545e0-dafa-4570-8257-a548a1ca5c99"
+                },
+                {
+                  "key": "Photos",
+                  "type": "file",
+                  "uuid": "7ad660b2-2e4a-4f4c-99b9-9c1df3635703",
+                  "src": "postman-cloud:///1f15465e-f98b-4ab0-a678-9c3244ef0559"
+                },
+                {
+                  "key": "Photos",
+                  "type": "file",
+                  "uuid": "21c16608-1710-43b9-98b0-f3acea88b8b0",
+                  "src": "postman-cloud:///1f1545e0-b647-4cf0-9086-c9dab8d409eb"
+                },
+                {
+                  "key": "Name",
+                  "value": "كوتش اديداس",
+                  "type": "text",
+                  "uuid": "f0ccf055-f0a7-41df-8ccf-41a08bc064f0"
+                },
+                {
+                  "key": "Discription",
+                  "value": "كوتش اديداس رياضي اصلى جراند كورت الفا 00 للرجال مقاس 44.5 جديد",
+                  "type": "text",
+                  "uuid": "f8e3b7cb-5733-4f51-b1f4-59fdc4dfe052"
+                },
+                {
+                  "key": "Country",
+                  "value": "العبور",
+                  "type": "text",
+                  "uuid": "0e60ba11-65a8-432a-a5ed-67d83bcde753"
+                },
+                {
+                  "key": "City",
+                  "value": "القليوبيه",
+                  "type": "text",
+                  "uuid": "83ed573a-dc49-4672-ad38-a1dfa7cab99f"
+                },
+                {
+                  "key": "Phone",
+                  "value": "01011223582",
+                  "type": "text",
+                  "uuid": "ae2d6ead-1f18-4abf-8891-d388532998e5"
+                },
+                {
+                  "key": "WhatsApp",
+                  "value": "01011223582",
+                  "type": "text",
+                  "uuid": "a43162ab-1621-4ed9-8ed6-37c702e69791"
+                },
+                {
+                  "key": "Price",
+                  "value": "3500",
+                  "type": "text",
+                  "uuid": "7e66cdef-9cd3-473f-ac30-067f3db130e4"
+                },
+                {
+                  "key": "Id",
+                  "value": "2",
+                  "type": "text",
+                  "uuid": "37224b22-2f49-4326-8091-260b45fde7b2"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/UserMarket",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "UserMarket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User Product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/UserMarket/1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "UserMarket",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Branch",
+      "item": [
+        {
+          "name": "Get Near Branches",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Branch/NearBranches?MainSectionId=1&Longitude=31.2357&Latitude=30.0444",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Branch",
+                "NearBranches"
+              ],
+              "query": [
+                {
+                  "key": "MainSectionId",
+                  "value": "1"
+                },
+                {
+                  "key": "Longitude",
+                  "value": "31.2357",
+                  "description": "31.2357"
+                },
+                {
+                  "key": "Latitude",
+                  "value": "30.0444",
+                  "description": "30.0444"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Near Branches sort by location",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Branch/NearBranches?MainSectionId=1&Longitude=31.2357&Latitude=30.0444&Sort=location",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Branch",
+                "NearBranches"
+              ],
+              "query": [
+                {
+                  "key": "MainSectionId",
+                  "value": "1"
+                },
+                {
+                  "key": "Longitude",
+                  "value": "31.2357"
+                },
+                {
+                  "key": "Latitude",
+                  "value": "30.0444"
+                },
+                {
+                  "key": "Sort",
+                  "value": "location"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Near Branches sort by Rate",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Branch/NearBranches?MainSectionId=1&Longitude=31.2357&Latitude=30.0444&Sort=rate",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Branch",
+                "NearBranches"
+              ],
+              "query": [
+                {
+                  "key": "MainSectionId",
+                  "value": "1"
+                },
+                {
+                  "key": "Longitude",
+                  "value": "31.2357"
+                },
+                {
+                  "key": "Latitude",
+                  "value": "30.0444"
+                },
+                {
+                  "key": "Sort",
+                  "value": "rate"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Near Branches by search",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Branch/NearBranches?MainSectionId=1&Longitude=31.2357&Latitude=30.0444&Search=dunkin",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Branch",
+                "NearBranches"
+              ],
+              "query": [
+                {
+                  "key": "MainSectionId",
+                  "value": "1"
+                },
+                {
+                  "key": "Longitude",
+                  "value": "31.2357"
+                },
+                {
+                  "key": "Latitude",
+                  "value": "30.0444"
+                },
+                {
+                  "key": "Search",
+                  "value": "dunkin"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Branch by Id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Branch/3",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Branch",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Main Sections",
+      "item": [
+        {
+          "name": "Get Mainsections",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/MainSection",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "MainSection"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "get Categories for branch",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Category/3",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Category",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Items",
+      "item": [
+        {
+          "name": "Get Branch Items",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Item/BranchItems/3",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Item",
+                "BranchItems",
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Branch Items by category",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Item/BranchItems/3?CategoryId=2",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Item",
+                "BranchItems",
+                "3"
+              ],
+              "query": [
+                {
+                  "key": "CategoryId",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Item by id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Item/1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Item",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Add Review",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "BranchId",
+                  "value": "3",
+                  "type": "text",
+                  "uuid": "7fd16c97-876c-4751-a7fd-5a093caa3fec"
+                },
+                {
+                  "key": "Comment",
+                  "value": "الدونت فريش جدا والاطعمه تحفه",
+                  "type": "text",
+                  "uuid": "172c39e5-b0ea-4301-9299-f28bd6c0b976"
+                },
+                {
+                  "key": "Rating",
+                  "value": "5",
+                  "type": "text",
+                  "uuid": "1dc2cbc2-04a2-4b3a-a81a-73ed6908a83b"
+                },
+                {
+                  "key": "Image",
+                  "type": "file",
+                  "uuid": "0dea828f-63d4-4b90-b6e4-c655ab92cbc1",
+                  "src": "/C:/Users/PC/Downloads/unnamed.png"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Reviews",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Reviews"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Stories",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Reviews/stories",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Reviews",
+                "stories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Branch Review",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Reviews/branch/3/Reviews",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Reviews",
+                "branch",
+                "3",
+                "Reviews"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Favorite",
+      "item": [
+        {
+          "name": "Get Favourite",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Favorite",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Favorite"
+              ],
+              "query": [
+                {
+                  "key": "Search",
+                  "value": "Dunkin",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Favourite",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Favorite?branchId=3",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Favorite"
+              ],
+              "query": [
+                {
+                  "key": "branchId",
+                  "value": "3",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "remove Favourite",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Favorite?Id=4",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Favorite"
+              ],
+              "query": [
+                {
+                  "key": "Id",
+                  "value": "4"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin_Dashboard",
+      "item": [
+        {
+          "name": "login super admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const user = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Has properties\", function () {\r",
+                  "    pm.expect(user).to.have.property('name');\r",
+                  "    pm.expect(user).to.have.property('email');\r",
+                  "    pm.expect(user).to.have.property('token');\r",
+                  "});\r",
+                  "\r",
+                  "if (pm.test(\"Has properties\")) {\r",
+                  "    pm.collectionVariables.set('Admin_Token', user.token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"saadeldin.magdy1@gmail.com\",\r\n  \"password\": \"Admin@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Account/SignIn",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Account",
+                "SignIn"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get ApplicationsToJoin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/ApplicationsToJoin",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "ApplicationsToJoin"
+              ],
+              "query": [
+                {
+                  "key": "ContactWasMade",
+                  "value": "true",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "mark-contacted for jpin us",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/mark-contacted/2",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "mark-contacted",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Main Section",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Name",
+                  "value": "عنايه وجمال",
+                  "type": "text",
+                  "uuid": "30c2da03-77b6-40e9-a46e-89b54e5c4e4c"
+                },
+                {
+                  "key": "IconURL",
+                  "type": "file",
+                  "uuid": "d5117715-fa77-4c9b-acf0-28e0d1513381",
+                  "src": "postman-cloud:///1f161a03-6650-4dd0-9c13-b02e4f2283cc"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/mainsection",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "mainsection"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Main Section",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Id",
+                  "value": "3",
+                  "type": "text",
+                  "uuid": "d0f7ba89-c0a2-4a49-b491-083b9708ef04"
+                },
+                {
+                  "key": "Name",
+                  "value": "عناية و جمال ",
+                  "type": "text",
+                  "uuid": "dbb82b23-8583-40ad-9578-36c39c07e61f"
+                },
+                {
+                  "key": "IconURL",
+                  "type": "file",
+                  "uuid": "4a0729e4-7f06-4544-9917-fffa6f023e0a",
+                  "src": "postman-cloud:///1f161a03-6650-4dd0-9c13-b02e4f2283cc"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/mainsection",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "mainsection"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Main Section",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/mainsection/4",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "mainsection",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Delivery Method",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 1,\r\n  \"shortName\": \"توصيل\",\r\n  \"description\": \"توصيل الطلب إلى العنوان المحدد\",\r\n  \"cost\": 20.00,\r\n  \"deliveryTime\": \"30-45 دقيقة\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/deliverymethod",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "deliverymethod"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Partner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Dunkin Donut\",\r\n  \"email\": \"dunkindonut1@gmail.com\",\r\n  \"password\": \"Admin@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/partner",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "partner"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Partners",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/partners",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "partners"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Dunkin",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Partner by Id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/partner/1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "partner",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Partner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/partner/2",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "partner",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SettlePartnerAccount",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/1/settle",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "1",
+                "settle"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reports",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/reports",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "reports"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "0",
+                  "description": "{day}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "1",
+                  "description": "{month} {Defalt}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "2",
+                  "description": "{Year}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "3",
+                  "description": "{All Time}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": null,
+                  "description": "{Spcific Year}",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Admin_Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/AdminDashboard/AllUser",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "AdminDashboard",
+                "AllUser"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Partner_Dashboard",
+      "item": [
+        {
+          "name": "login Partner Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const user = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Has properties\", function () {\r",
+                  "    pm.expect(user).to.have.property('name');\r",
+                  "    pm.expect(user).to.have.property('email');\r",
+                  "    pm.expect(user).to.have.property('token');\r",
+                  "});\r",
+                  "\r",
+                  "if (pm.test(\"Has properties\")) {\r",
+                  "    pm.collectionVariables.set('Partner_Tokrn', user.token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"dunkindonut1@gmail.com\",\r\n  \"password\": \"Admin@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Account/SignIn",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Account",
+                "SignIn"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update partner info",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Partner_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Logo",
+                  "type": "file",
+                  "uuid": "eac8bed1-86c2-46f8-8548-2fbd5483f621",
+                  "src": "postman-cloud:///1f161b4b-68d3-40f0-86cb-2cc9bf9f52c4"
+                },
+                {
+                  "key": "Cover",
+                  "type": "file",
+                  "uuid": "0e0ae564-1f0f-45fb-b30e-fefbbb39b87c",
+                  "src": "postman-cloud:///1f161b4b-8db1-4890-9bd5-0d523d095719"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/PartnerDashboard/partner?Name=Dunkin Donut&mainSectionId=1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "PartnerDashboard",
+                "partner"
+              ],
+              "query": [
+                {
+                  "key": "Name",
+                  "value": "Dunkin Donut"
+                },
+                {
+                  "key": "mainSectionId",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Branches",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Partner_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/PartnerDashboard/branches",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "PartnerDashboard",
+                "branches"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Branch by id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Partner_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/PartnerDashboard/branch/3",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "PartnerDashboard",
+                "branch",
+                "3"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "0",
+                  "description": "{day}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "1",
+                  "description": "{month}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "2",
+                  "description": "{Year}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "3",
+                  "description": "{All Time} {Default}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": null,
+                  "description": "Specific Year",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Branch",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Partner_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"branchName\": \"dunkin donuts -Downtown\",\r\n  \"branchPhone\": \"0101122582\",\r\n  \"latitude\": 30.0444,\r\n  \"longitude\": 31.2357,\r\n  \"openingTime\": \"12:00:00\",\r\n  \"closingTime\": \"00:00:00\",\r\n  \"email\": \"dunkindonutsDowntown@gmail.com\",\r\n  \"password\": \"Admin@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/PartnerDashboard/branch",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "PartnerDashboard",
+                "branch"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Branch",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Partner_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/PartnerDashboard/branch/1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "PartnerDashboard",
+                "branch",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reports",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Partner_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/PartnerDashboard/reports",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "PartnerDashboard",
+                "reports"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "0",
+                  "description": "{day}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "1",
+                  "description": "{month} {Defut}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "2",
+                  "description": "{year}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "3",
+                  "description": "{Alltime} ",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "year",
+                  "value": "2026",
+                  "description": "{Specific Year}",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Branch_Dashboard",
+      "item": [
+        {
+          "name": "Login Branch Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const user = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Has properties\", function () {\r",
+                  "    pm.expect(user).to.have.property('name');\r",
+                  "    pm.expect(user).to.have.property('email');\r",
+                  "    pm.expect(user).to.have.property('token');\r",
+                  "});\r",
+                  "\r",
+                  "if (pm.test(\"Has properties\")) {\r",
+                  "    pm.collectionVariables.set('Branch_Tokrn', user.token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"dunkindonutsDowntown@gmail.com\",\r\n  \"password\": \"Admin@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Account/SignIn",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Account",
+                "SignIn"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Category",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/categories?Name=دونتس",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "Name",
+                  "value": "دونتس",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Category",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/categories",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 2,\r\n  \"name\": \"دونتس\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/categories",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/categories/1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "categories",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Item",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Name",
+                  "value": "دونتس بوكس",
+                  "type": "text",
+                  "uuid": "5287812f-76cf-4266-a5ea-041d7c3ee5ea"
+                },
+                {
+                  "key": "Description",
+                  "value": "بوكس دونتس يحتوى على ست قطع بنكهات مختلفه",
+                  "type": "text",
+                  "uuid": "078060a4-9e73-4f12-b15e-df46be781d42"
+                },
+                {
+                  "key": "OriginalPrice",
+                  "value": "180",
+                  "type": "text",
+                  "uuid": "11b814ff-79a6-4679-a9eb-2bf79d5deeb0"
+                },
+                {
+                  "key": "DiscountPrice",
+                  "value": "90",
+                  "type": "text",
+                  "uuid": "d31cc378-1bcd-4c80-98f6-388827945b5d"
+                },
+                {
+                  "key": "StockQuantity",
+                  "value": "3",
+                  "type": "text",
+                  "uuid": "a6013bd6-dade-401d-97f3-620495b6fa44"
+                },
+                {
+                  "key": "ExpiryDate",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "9e51d8b3-2594-4778-9cd0-42fab3b1f98b"
+                },
+                {
+                  "key": "CategoryId",
+                  "value": "2",
+                  "type": "text",
+                  "uuid": "8321a6da-2382-4680-866b-0689f85f9ebb"
+                },
+                {
+                  "key": "Image",
+                  "type": "file",
+                  "uuid": "b4f9c167-fd61-497c-a68c-0a73d11fc476",
+                  "src": "postman-cloud:///1f161dbf-37af-4610-814a-1d2ad164705f"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/items",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Items",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/items",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "items"
+              ],
+              "query": [
+                {
+                  "key": "Search",
+                  "value": "دونتس",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Item by Id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/items/1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "items",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update Item",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "Name",
+                  "value": "دونتس بوكس",
+                  "type": "text",
+                  "uuid": "d98ddf09-c615-43ee-831e-fc4627b101d4"
+                },
+                {
+                  "key": "Description",
+                  "value": "بوكس دونتس يحتوى على ست قطع بنكهات مختلفه",
+                  "type": "text",
+                  "uuid": "ebaffede-da0f-42ef-abbe-1c112225aec0"
+                },
+                {
+                  "key": "OriginalPrice",
+                  "value": "180",
+                  "type": "text",
+                  "uuid": "d6fe894d-6f05-4da0-83c2-eac41fa2617a"
+                },
+                {
+                  "key": "DiscountPrice",
+                  "value": "90",
+                  "type": "text",
+                  "uuid": "d9ecb614-5f8b-4e6f-bde6-176e951de024"
+                },
+                {
+                  "key": "StockQuantity",
+                  "value": "4",
+                  "type": "text",
+                  "uuid": "b5e3d038-4e6d-4af0-a668-7c78b98d8125"
+                },
+                {
+                  "key": "ExpiryDate",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "6d1aee1b-c61e-4cf6-a33b-d3f444457815"
+                },
+                {
+                  "key": "CategoryId",
+                  "value": "2",
+                  "type": "text",
+                  "uuid": "cfe1d2ad-4fb7-4658-ab75-db1e3d3f6a19"
+                },
+                {
+                  "key": "Image",
+                  "type": "file",
+                  "uuid": "b5b2872e-936d-4931-9d10-fea51e14ffcd",
+                  "src": "postman-cloud:///1f161dbf-37af-4610-814a-1d2ad164705f"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/items/1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "items",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Item",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/items/1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "items",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Orders",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/orders?status=5",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "0",
+                  "description": "{pending}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "3",
+                  "description": "{Preparing}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "4",
+                  "description": "{Out For Delivery}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "5",
+                  "description": "{Delivered}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/orders/1/status?status=5",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "orders",
+                "1",
+                "status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "3",
+                  "description": "{Preparing}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "4",
+                  "description": "{Out For Delivery}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "5",
+                  "description": "{Delivered}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reports",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Branch_Tokrn}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/BranchDashboard/report",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "BranchDashboard",
+                "report"
+              ],
+              "query": [
+                {
+                  "key": "filter",
+                  "value": "0",
+                  "description": "{tody}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "1",
+                  "description": "{month}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "2",
+                  "description": "{Year}",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "filter",
+                  "value": "3",
+                  "description": "{All Time}",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Basket",
+      "item": [
+        {
+          "name": "Get Basket",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Basket?id=Basket1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Basket"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "Basket1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add or Update Basket",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"items\": [\r\n    {\r\n      \"id\": 1,\r\n      \"productName\": \"دونتس بوكس\",\r\n      \"pictureUrl\": \"https://befjnbtshtjpiigyghvh.supabase.co/storage/v1/object/public/Photo/f5f743a1-d31d-4cb2-9621-6b063f48d6d6_item.jpg\",\r\n      \"price\": 90,\r\n      \"branchId\": 3,\r\n      \"quantity\": 1\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Basket?id=Basket1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Basket"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "Basket1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Basket",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Basket?id=Basket1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Basket"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "Basket1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Order",
+      "item": [
+        {
+          "name": "Get deliveryMethod",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Orders/deliveryMethod",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Orders",
+                "deliveryMethod"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Orders",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Orders",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Orders"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Order By Id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Orders?id=1",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Orders"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{Token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"basketId\": \"Basket1\",\r\n  \"deliveryMethodId\": 1,\r\n  \"shippingAddress\": {\r\n    \"name\": \"Saad Magdy\",\r\n    \"phoneNumber\": \"01011223582\",\r\n    \"longitude\": 31.2357,\r\n    \"latitude\": 30.0444,\r\n    \"distinctiveMark\": \"امام بى تيك ميدان التحرير\"\r\n  },\r\n  \"paymentMethod\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseUrl}}/Api/Orders",
+              "host": [
+                "{{BaseUrl}}"
+              ],
+              "path": [
+                "Api",
+                "Orders"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Join Us",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"fullName\": \"Saad\",\r\n  \"phone\": \"01011223582\",\r\n  \"placeName\": \"dunkin donut\",\r\n  \"location\": \"وسط البلد القاهره\",\r\n  \"email\": \"dunkindonut1@gmail.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseUrl}}/Api/JoinUs/ApplicationsToJoinPartner",
+          "host": [
+            "{{BaseUrl}}"
+          ],
+          "path": [
+            "Api",
+            "JoinUs",
+            "ApplicationsToJoinPartner"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BaseUrl",
+      "value": ""
+    },
+    {
+      "key": "Token",
+      "value": ""
+    },
+    {
+      "key": "Admin_Token",
+      "value": ""
+    },
+    {
+      "key": "Partner_Tokrn",
+      "value": ""
+    },
+    {
+      "key": "Branch_Tokrn",
+      "value": ""
+    }
+  ]
+}
