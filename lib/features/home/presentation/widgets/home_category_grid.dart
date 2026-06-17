@@ -2,16 +2,19 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/widgets/app_asset_image.dart';
 
 class HomeCategory {
   const HomeCategory({
     required this.label,
-    required this.icon,
+    required this.imageAsset,
     required this.onTap,
+    this.icon,
   });
 
   final String label;
-  final IconData icon;
+  final String imageAsset;
+  final IconData? icon;
   final VoidCallback onTap;
 }
 
@@ -37,26 +40,16 @@ class HomeCategoryGrid extends StatelessWidget {
       ),
       itemBuilder: (context, index) {
         final category = categories[index];
-        return _CategoryCard(
-          label: category.label,
-          icon: category.icon,
-          onTap: category.onTap,
-        );
+        return _CategoryCard(category: category);
       },
     );
   }
 }
 
 class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({
-    required this.label,
-    required this.icon,
-    required this.onTap,
-  });
+  const _CategoryCard({required this.category});
 
-  final String label;
-  final IconData icon;
-  final VoidCallback onTap;
+  final HomeCategory category;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +57,7 @@ class _CategoryCard extends StatelessWidget {
       color: AppColors.cardBackground,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        onTap: onTap,
+        onTap: category.onTap,
         borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
@@ -78,15 +71,21 @@ class _CategoryCard extends StatelessWidget {
                   color: AppColors.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(
-                  icon,
-                  size: 26,
-                  color: AppColors.primary,
+                child: AppAssetImage(
+                  assetPath: category.imageAsset,
+                  width: 28,
+                  height: 28,
+                  fit: BoxFit.contain,
+                  fallback: Icon(
+                    category.icon ?? Icons.category_outlined,
+                    size: 26,
+                    color: AppColors.primary,
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
               Text(
-                label,
+                category.label,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.body16.copyWith(
                   fontWeight: FontWeight.w600,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/widgets/feature_placeholder_page.dart';
+import '../../../../core/widgets/api_branch_products_page.dart';
 
 class RestaurantProductPage extends StatelessWidget {
   const RestaurantProductPage({
@@ -14,9 +14,9 @@ class RestaurantProductPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FeaturePlaceholderPage(
-      title: 'تفاصيل المنتج',
-      subtitle: 'Restaurant: $restaurantId | Product: $productId',
+    return ApiProductDetailPage(
+      productId: int.tryParse(productId) ?? 0,
+      fallbackIcon: Icons.fastfood_outlined,
     );
   }
 }

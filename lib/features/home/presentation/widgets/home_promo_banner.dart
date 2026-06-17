@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/home_assets.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 
@@ -16,19 +17,19 @@ class _HomePromoBannerState extends State<HomePromoBanner> {
 
   static const _promos = [
     _PromoData(
+      imageAsset: HomeAssets.promo1,
       title: 'خصم 50% على أول طلب',
       subtitle: 'استخدم كود NE3MA50',
-      colors: [Color(0xFF10B988), Color(0xFF0A8F6C)],
     ),
     _PromoData(
+      imageAsset: HomeAssets.promo2,
       title: 'توصيل مجاني اليوم',
       subtitle: 'على الطلبات فوق 200 جنيه',
-      colors: [Color(0xFF1CBFA0), Color(0xFF109E7A)],
     ),
     _PromoData(
+      imageAsset: HomeAssets.promo3,
       title: 'قلّل الهدر ووفّر',
       subtitle: 'منتجات قريبة الانتهاء بأسعار مخفضة',
-      colors: [Color(0xFF14A37F), Color(0xFF0B7D60)],
     ),
   ];
 
@@ -78,14 +79,14 @@ class _HomePromoBannerState extends State<HomePromoBanner> {
 
 class _PromoData {
   const _PromoData({
+    required this.imageAsset,
     required this.title,
     required this.subtitle,
-    required this.colors,
   });
 
+  final String imageAsset;
   final String title;
   final String subtitle;
-  final List<Color> colors;
 }
 
 class _PromoCard extends StatelessWidget {
@@ -95,59 +96,70 @@ class _PromoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 1),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: LinearGradient(
-          colors: data.colors,
-          begin: Alignment.centerRight,
-          end: Alignment.centerLeft,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: SizedBox(
+        height: 94,
+        width: double.infinity,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(
+              data.imageAsset,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xFF10B988), Color(0xFF0A8F6C)],
+                      begin: Alignment.centerRight,
+                      end: Alignment.centerLeft,
+                    ),
+                  ),
+                );
+              },
+            ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.black.withValues(alpha: 0.3),
+                    Colors.transparent,
+                  ],
+                  begin: Alignment.centerRight,
+                  end: Alignment.centerLeft,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    data.title,
+                    textAlign: TextAlign.right,
+                    style: AppTextStyles.body16.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 18,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    data.subtitle,
+                    textAlign: TextAlign.right,
+                    style: AppTextStyles.body16.copyWith(
+                      color: Colors.white.withValues(alpha: 0.9),
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  data.title,
-                  textAlign: TextAlign.right,
-                  style: AppTextStyles.body16.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 18,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  data.subtitle,
-                  textAlign: TextAlign.right,
-                  style: AppTextStyles.body16.copyWith(
-                    color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 13,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.local_offer_outlined,
-              color: Colors.white,
-            ),
-          ),
-        ],
       ),
     );
   }

@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/widgets/feature_placeholder_page.dart';
+import '../../../../core/routing/app_routes.dart';
+import '../../../../core/widgets/api_catalog_list_page.dart';
 
 class SupermarketPage extends StatelessWidget {
   const SupermarketPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const FeaturePlaceholderPage(title: 'سوبر ماركت');
+    return const ApiCatalogListPage(
+      title: 'سوبر ماركت',
+      categoryKey: 'supermarket',
+      detailsRoute: AppRoutes.supermarketProducts,
+      fallbackIcon: Icons.shopping_cart_outlined,
+    );
   }
 }

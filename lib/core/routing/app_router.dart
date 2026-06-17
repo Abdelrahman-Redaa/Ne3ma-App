@@ -19,6 +19,7 @@ import '../../features/location/presentation/pages/saved_addresses_page.dart';
 import '../../features/marketplace/presentation/pages/add_product_page.dart';
 import '../../features/marketplace/presentation/pages/marketplace_camera_page.dart';
 import '../../features/marketplace/presentation/pages/marketplace_page.dart';
+import '../../features/marketplace/presentation/pages/marketplace_product_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/orders/presentation/pages/checkout_page.dart';
 import '../../features/orders/presentation/pages/order_details_page.dart';
@@ -147,6 +148,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const MarketplacePage(),
       ),
       GoRoute(
+        path: AppRoutes.marketplaceProduct,
+        builder: (_, state) {
+          final productId = state.pathParameters['productId']!;
+          return MarketplaceProductPage(productId: productId);
+        },
+      ),
+      GoRoute(
         path: AppRoutes.addProduct,
         builder: (context, state) => const AddProductPage(),
       ),
@@ -164,7 +172,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.checkout,
-        builder: (context, state) => const CheckoutPage(),
+        builder: (_, state) {
+          final orderType = state.uri.queryParameters['type'] ?? 'delivery';
+          return CheckoutPage(orderType: orderType);
+        },
       ),
       GoRoute(
         path: AppRoutes.orders,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/widgets/feature_placeholder_page.dart';
+import '../../../../core/widgets/api_branch_products_page.dart';
 
 class BeautyProductPage extends StatelessWidget {
   const BeautyProductPage({super.key, required this.productId});
@@ -9,9 +9,9 @@ class BeautyProductPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FeaturePlaceholderPage(
-      title: 'تفاصيل المنتج',
-      subtitle: 'Product: $productId',
+    return ApiProductDetailPage(
+      productId: int.tryParse(productId) ?? 0,
+      fallbackIcon: Icons.spa_outlined,
     );
   }
 }

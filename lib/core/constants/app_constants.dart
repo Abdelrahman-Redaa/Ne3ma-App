@@ -13,4 +13,11 @@ class AppConstants {
   
   static const Duration splashDuration = Duration(seconds: 2);
   static const int otpLength = 4;
+
+  /// Default Cairo coordinates used when location is unavailable.
+  static const double defaultLatitude = 30.0444;
+  static const double defaultLongitude = 31.2357;
+
+  static String basketIdForEmail(String email) =>
+      'basket_${email.toLowerCase().trim()}';
 }

@@ -37,6 +37,7 @@ class AppRoutes {
 
   // Marketplace
   static const String marketplace = '/marketplace';
+  static const String marketplaceProduct = '/marketplace/products/:productId';
   static const String addProduct = '/marketplace/add';
   static const String marketplaceCamera = '/marketplace/camera';
 

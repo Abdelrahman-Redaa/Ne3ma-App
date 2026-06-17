@@ -53,7 +53,36 @@ class ApiClient {
     return _dio.put<T>(path, data: data);
   }
 
-  Future<Response<T>> delete<T>(String path) {
-    return _dio.delete<T>(path);
+  Future<Response<T>> delete<T>(
+    String path, {
+    Map<String, dynamic>? queryParameters,
+  }) {
+    return _dio.delete<T>(path, queryParameters: queryParameters);
+  }
+
+  Future<Response<T>> postMultipart<T>(
+    String path, {
+    required FormData data,
+    Map<String, dynamic>? queryParameters,
+  }) {
+    return _dio.post<T>(
+      path,
+      data: data,
+      queryParameters: queryParameters,
+      options: Options(contentType: 'multipart/form-data'),
+    );
+  }
+
+  Future<Response<T>> putMultipart<T>(
+    String path, {
+    required FormData data,
+    Map<String, dynamic>? queryParameters,
+  }) {
+    return _dio.put<T>(
+      path,
+      data: data,
+      queryParameters: queryParameters,
+      options: Options(contentType: 'multipart/form-data'),
+    );
   }
 }

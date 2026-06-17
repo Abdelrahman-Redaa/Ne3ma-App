@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../constants/storage_keys.dart';
 import 'token_storage.dart';
 
 class AuthInterceptor extends Interceptor {
@@ -15,7 +14,7 @@ class AuthInterceptor extends Interceptor {
     RequestInterceptorHandler handler,
   ) async {
     final tokenStorage = _ref.read(tokenStorageProvider);
-    final token = await tokenStorage.read(StorageKeys.accessToken);
+    final token = await tokenStorage.getToken();
 
     if (token != null && token.isNotEmpty) {
       options.headers['Authorization'] = 'Bearer $token';

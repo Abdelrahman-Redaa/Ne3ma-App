@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/network/api_exception.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../domain/repositories/auth_repository.dart';
 
@@ -207,23 +208,5 @@ class AuthController extends StateNotifier<AuthState> {
     state = state.copyWith(errorMessage: null, successMessage: null);
   }
 
-  /// استخراج رسالة الخطأ
-  String _getErrorMessage(dynamic error) {
-    if (error.toString().contains('email')) {
-      return 'البريد الإلكتروني غير صحيح';
-    } else if (error.toString().contains('password')) {
-      return 'كلمة المرور غير صحيحة';
-    } else if (error.toString().contains('network')) {
-      return 'خطأ في الاتصال بالإنترنت';
-    } else if (error.toString().contains('400')) {
-      return 'بيانات غير صحيحة';
-    } else if (error.toString().contains('401')) {
-      return 'بيانات الدخول غير صحيحة';
-    } else if (error.toString().contains('404')) {
-      return 'الحساب غير موجود';
-    } else if (error.toString().contains('500')) {
-      return 'خطأ في الخادم، يرجى المحاولة لاحقاً';
-    }
-    return 'حدث خطأ، يرجى المحاولة مرة أخرى';
-  }
+  String _getErrorMessage(dynamic error) => apiErrorMessage(error);
 }

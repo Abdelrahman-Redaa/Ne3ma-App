@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/constants/api_endpoints.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/token_storage.dart';
+import '../../../../core/utils/json_parser.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../models/auth_request.dart';
 import '../models/auth_response.dart';
@@ -26,11 +28,11 @@ class AuthRepositoryImpl implements AuthRepository {
   }) async {
     final request = SignInRequest(email: email, password: password);
     final response = await _apiClient.post(
-      '/Api/Account/SignIn',
+      ApiEndpoints.signIn,
       data: request.toJson(),
     );
 
-    final authResponse = AuthResponse.fromJson(response.data);
+    final authResponse = AuthResponse.fromJson(parseMap(response.data));
     
     // حفظ التوكن
     await _tokenStorage.saveToken(authResponse.token);
@@ -54,7 +56,7 @@ class AuthRepositoryImpl implements AuthRepository {
       password: password,
     );
     await _apiClient.post(
-      '/Api/Account/SignUp',
+      ApiEndpoints.signUp,
       data: request.toJson(),
     );
   }
@@ -66,11 +68,11 @@ class AuthRepositoryImpl implements AuthRepository {
   }) async {
     final request = ConfirmEmailRequest(email: email, otp: otp);
     final response = await _apiClient.post(
-      '/Api/Account/ConfirmEmail',
+      ApiEndpoints.confirmEmail,
       data: request.toJson(),
     );
 
-    final authResponse = AuthResponse.fromJson(response.data);
+    final authResponse = AuthResponse.fromJson(parseMap(response.data));
     
     // حفظ التوكن
     await _tokenStorage.saveToken(authResponse.token);
@@ -86,7 +88,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> resendEmail({required String email}) async {
     final request = ResendEmailRequest(email: email);
     await _apiClient.post(
-      '/Api/Account/ResendEmail',
+      ApiEndpoints.resendEmail,
       data: request.toJson(),
     );
   }
@@ -95,7 +97,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> forgetPassword({required String email}) async {
     final request = ForgetPasswordRequest(email: email);
     await _apiClient.post(
-      '/Api/Account/ForgetPassword',
+      ApiEndpoints.forgetPassword,
       data: request.toJson(),
     );
   }
@@ -114,11 +116,11 @@ class AuthRepositoryImpl implements AuthRepository {
       confirmNewPassword: confirmNewPassword,
     );
     final response = await _apiClient.post(
-      '/Api/Account/ResetPasword',
+      ApiEndpoints.resetPassword,
       data: request.toJson(),
     );
 
-    final authResponse = AuthResponse.fromJson(response.data);
+    final authResponse = AuthResponse.fromJson(parseMap(response.data));
     
     // حفظ التوكن
     await _tokenStorage.saveToken(authResponse.token);

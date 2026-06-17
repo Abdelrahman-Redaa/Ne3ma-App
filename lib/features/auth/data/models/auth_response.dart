@@ -1,3 +1,5 @@
+import '../../../../core/utils/json_parser.dart';
+
 /// نماذج استجابات المصادقة
 class AuthResponse {
   final String name;
@@ -12,9 +14,9 @@ class AuthResponse {
 
   factory AuthResponse.fromJson(Map<String, dynamic> json) {
     return AuthResponse(
-      name: json['name'] as String,
-      email: json['email'] as String,
-      token: json['token'] as String,
+      name: pickString(json, ['name', 'Name']) ?? '',
+      email: pickString(json, ['email', 'Email']) ?? '',
+      token: pickString(json, ['token', 'Token']) ?? '',
     );
   }
 

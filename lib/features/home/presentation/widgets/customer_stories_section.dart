@@ -2,19 +2,21 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/widgets/app_asset_image.dart';
+import '../../../../core/widgets/app_network_image.dart';
 
 class CustomerStory {
   const CustomerStory({
     required this.id,
     required this.name,
+    this.imageAsset = '',
     this.imageUrl,
-    this.avatarColor,
   });
 
   final String id;
   final String name;
+  final String imageAsset;
   final String? imageUrl;
-  final Color? avatarColor;
 }
 
 class CustomerStoriesSection extends StatelessWidget {
@@ -39,9 +41,10 @@ class CustomerStoriesSection extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         SizedBox(
-          height: 78,
+          height: 70,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
+            reverse: true,
             itemCount: stories.length,
             separatorBuilder: (context, index) => const SizedBox(width: 16),
             itemBuilder: (context, index) {
@@ -76,33 +79,27 @@ class _StoryAvatar extends StatelessWidget {
       child: Container(
         width: 70,
         height: 70,
-        padding: const EdgeInsets.all(3),
+        padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            colors: [AppColors.primary, Color(0xFF0D9A72)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          border: Border.all(color: AppColors.primary, width: 2),
         ),
-        child: Container(
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.cardBackground,
-          ),
-          padding: const EdgeInsets.all(2),
-          child: CircleAvatar(
-            backgroundColor: story.avatarColor ?? AppColors.primary.withValues(alpha: 0.15),
-            backgroundImage:
-                story.imageUrl != null ? NetworkImage(story.imageUrl!) : null,
-            child: story.imageUrl == null
-                ? Text(
-                    initial,
-                    style: AppTextStyles.body16Primary.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  )
-                : null,
+        child: ClipOval(
+          child: AppMediaImage(
+            imageUrl: story.imageUrl,
+            assetPath: story.imageAsset.isEmpty ? null : story.imageAsset,
+            width: 66,
+            height: 66,
+            fit: BoxFit.cover,
+            fallback: CircleAvatar(
+              backgroundColor: AppColors.primary.withValues(alpha: 0.15),
+              child: Text(
+                initial,
+                style: AppTextStyles.body16Primary.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
           ),
         ),
       ),
